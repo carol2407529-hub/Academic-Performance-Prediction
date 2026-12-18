@@ -1,0 +1,63 @@
+.auth {
+  width: min(820px, calc(100vw - 32px));
+  max-width: none;
+  margin: clamp(2rem, 6vh, 5rem) auto;
+  padding: 0;
+}
+
+.auth .card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  min-height: min(620px, calc(100vh - 180px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth .card h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.auth .card form {
+  width: 100%;
+}
+
+.auth .card label {
+  font-size: 1rem;
+}
+
+.auth .card input,
+.auth .card select {
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  font-size: 1.05rem;
+}
+
+.auth .card .btn {
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+.auth .card .sim {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .auth {
+    width: calc(100% - 24px);
+    margin: 1.25rem auto;
+  }
+
+  .auth .card {
+    min-height: 0;
+    padding: 1.5rem;
+  }
+}
+
+.password-field { position: relative; }
+.password-field input { width: 100%; padding-right: 3.5rem !important; }
+.password-field button { position: absolute; right: .75rem; top: 26px; transform: translateY(-50%); border: 0; background: transparent; color: var(--ink, currentColor); cursor: pointer; padding: .35rem; display: inline-flex; align-items: center; justify-content: center; z-index: 1; }
