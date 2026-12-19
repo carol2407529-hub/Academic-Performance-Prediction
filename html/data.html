@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data · MIU Performance Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261218r2">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="../js/theme.js"></script>
+  </head>
+  <body>
+    <header class="top" id="top"></header>
+    <div class="app">
+      <aside class="side" id="side"></aside>
+      <main class="main">
+        <h1>Data import and management</h1>
+        <p class="sim">CSV files are validated by the server; valid rows are imported while invalid rows are reported. CSV only, maximum 2 MB and 5,000 rows. Activities files may include an optional week column. Final grades require a course column and can be entered here or on a student course record. Course names must match an existing course.</p>
+        <form id="f" class="card frm">
+          <div>
+            <label for="t">Data type</label>
+            <select id="t" name="t">
+              <option>Grades</option>
+              <option>Attendance</option>
+              <option>Activities</option>
+              <option>Demographics</option>
+              <option>Final grades</option>
+            </select>
+          </div>
+          <div>
+            <label for="file">CSV file</label>
+            <input id="file" type="file" accept=".csv" required>
+          </div>
+          <button class="btn">Upload and validate</button>
+          <button class="btn ghost" id="tpl" type="button">Download CSV template</button>
+        </form>
+        <div id="rep"></div>
+        <form id="sf" class="card">
+          <h3>Add or edit course enrollment</h3>
+          <p class="mute">Use the same student number to enroll in another course. Editing an existing enrollment keeps its course fixed.</p>
+          <input type="hidden" id="sid" name="sid">
+          <div class="frm">
+            <div>
+              <label for="snum">Student number</label>
+              <input id="snum" name="student_number" type="number" min="1" max="9999999999" required>
+            </div>
+            <div>
+              <label for="sn">Name</label>
+              <input id="sn" name="sn" required>
+            </div>
+            <div>
+              <label for="sc">Course</label>
+              <select id="sc" name="sc"></select>
+            </div>
+            <div>
+              <label for="sy">Year</label>
+              <input id="sy" name="sy" type="number" min="1" max="7" value="3">
+            </div>
+            <div>
+              <label for="sp">Program</label>
+              <input id="sp" name="sp" value="SWE">
+            </div>
+            <div>
+              <label for="sem">Student email (links the record to their login)</label>
+              <input id="sem" name="sem" type="email" placeholder="name@miuegypt.edu.eg">
+            </div>
+            <div>
+              <label for="sx">Gender</label>
+              <select id="sx" name="sx"></select>
+            </div>
+            <div>
+              <label for="sage">Age</label>
+              <input id="sage" name="sage" type="number" min="16" max="70">
+            </div>
+            <div>
+              <label for="sg">GPA (0–4)</label>
+              <input id="sg" name="sg" type="number" min="0" max="4" step="0.01" required>
+            </div>
+            <div>
+              <label for="sa">Attendance %</label>
+              <input id="sa" name="sa" type="number" min="0" max="100" step="0.01" required>
+            </div>
+            <div>
+              <label for="se">Engagement %</label>
+              <input id="se" name="se" type="number" min="0" max="100" step="0.01" required>
+            </div>
+          </div>
+          <p style="margin-top:1rem"><button class="btn">Save enrollment</button> <button class="btn ghost" id="newEnrollment" type="button">New enrollment</button></p>
+        </form>
+        <div class="card">
+          <h3>Student course records</h3>
+          <p class="mute">Demographics (year, program, gender, age), GPA, attendance, activity and predicted grade. Demographic fields are stored for reporting and fairness checks; the demo prediction formula does not use them.</p>
+          <div id="demo"></div>
+        </div>
+        <div class="card">
+          <h3>Import history</h3>
+          <div id="hist"></div>
+        </div>
+        <div class="card">
+          <h3>Audit log</h3>
+          <div id="audit"></div>
+        </div>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js?v=20261218r2"></script>
+    <script src="../js/charts.js"></script>
+    <script src="../js/pages.js?v=20261218r2"></script>
+    <script src="../js/nav.js?v=20261218r2"></script>
+  </body>
+</html>
