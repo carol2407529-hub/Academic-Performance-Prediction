@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard · MIU Performance Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261218r2">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="../js/theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top" id="top"></header>
+    <div class="app">
+      <aside class="side" id="side"></aside>
+      <main class="main" id="main">
+        <h1>Dashboard</h1>
+        <p class="sim">Charts use database records. The weekly workflow is started manually with the button below; no scheduled task is configured.</p>
+        <form class="card frm" id="filters">
+          <div>
+            <label for="df-c">Course</label>
+            <select id="df-c"></select>
+          </div>
+          <div>
+            <label for="df-t">Term</label>
+            <select id="df-t">
+              <option>Fall 2026</option>
+              <option>Spring 2027</option>
+            </select>
+          </div>
+        </form>
+        <div class="stats" id="stats"></div>
+        <div class="two">
+          <div class="card" id="gradeChart"></div>
+          <div class="card" id="engChart"></div>
+        </div>
+        <div class="two">
+          <div class="card">
+            <h3>Risk distribution</h3>
+            <div id="riskBars"></div>
+          </div>
+          <div class="card">
+            <h3>Weekly workflow</h3>
+            <p class="mute">Refreshes predictions, classifies risk and creates in-app alerts for assigned instructors.</p>
+            <button class="btn" id="job" type="button">Run weekly job now</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Needs attention</h3>
+          <div id="need"></div>
+        </div>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js?v=20261218r2"></script>
+    <script src="../js/charts.js"></script>
+    <script src="../js/pages.js?v=20261218r2"></script>
+    <script src="../js/nav.js?v=20261218r2"></script>
+  </body>
+</html>
