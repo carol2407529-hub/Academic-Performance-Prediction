@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings · MIU Performance Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261218r2">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="../js/theme.js"></script>
+  </head>
+  <body>
+    <header class="top" id="top"></header>
+    <div class="app">
+      <aside class="side" id="side"></aside>
+      <main class="main">
+        <h1>System settings</h1>
+        <form id="f" class="card" style="max-width:520px">
+          <label for="hi">High risk below (%)</label>
+          <input id="hi" name="hi" type="number" min="1" max="100">
+          <label for="med">Medium risk below (%)</label>
+          <input id="med" name="med" type="number" min="1" max="100">
+          <label for="d">Remind instructor after (days)</label>
+          <input id="d" name="d" type="number" min="1">
+          <label for="t">Current term</label>
+          <select id="t" name="t">
+            <option>Fall 2026</option>
+            <option>Spring 2027</option>
+          </select>
+          <label><input type="checkbox" name="a" id="a"> Enable in-app alerts</label>
+          <div class="err" id="er"></div>
+          <button class="btn">Save settings</button>
+        </form>
+        <div class="card" id="groupsAdmin"></div>
+        <div class="card" id="coursesAdmin"></div>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js?v=20261218r2"></script>
+    <script src="../js/charts.js"></script>
+    <script src="../js/pages.js?v=20261218r2"></script>
+    <script src="../js/nav.js?v=20261218r2"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+.profile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 30px rgba(20, 33, 61, 0.12);
+}
+
+.meter {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--high) 0 40%,
+    var(--med) 40% 70%,
+    var(--low) 70%
+  );
+  position: relative;
+  margin: 1rem 0 0.4rem;
+}
+
+.meter i {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 22px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.band {
+  background: var(--card);
+  border-block: 1px solid var(--line);
+}
+
+.band .card {
+  background: var(--bg);
+}
+
+.auth {
+  width: min(820px, calc(100% - 32px));
+  max-width: none;
+  margin: clamp(2rem, 6vh, 5rem) auto;
+  padding: 0;
+}
+
+.auth .card {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  min-height: min(620px, calc(100vh - 180px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth .card h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.auth .card form {
+  width: 100%;
+}
+
+.auth .card label {
+  font-size: 1rem;
+}
+
+.auth .card input,
+.auth .card select {
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  font-size: 1.05rem;
+}
+
+.auth .card .btn {
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+.auth .card .sim {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .auth {
+    width: calc(100% - 24px);
+    margin: 1.25rem auto;
+  }
+
+  .auth .card {
+    min-height: 0;
+    padding: 1.5rem;
+  }
+}
+
+.choice {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0.6rem 0 1rem;
+}
+
+.choice label {
+  margin: 0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.source {
+  display: block;
+  color: var(--mute);
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.sim {
+  border-left: 4px solid var(--brand);
+  padding: 0.7rem 1rem;
+  background: var(--card);
+  border-radius: var(--r);
+  margin-bottom: 1.2rem;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
