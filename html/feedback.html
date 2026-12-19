@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feedback · MIU Performance Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261218r2">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="../js/theme.js"></script>
+  </head>
+  <body>
+    <header class="top" id="top"></header>
+    <div class="app">
+      <aside class="side" id="side"></aside>
+      <main class="main">
+        <h1>Prediction feedback</h1>
+        <p class="sim">Feedback is stored in the database. The prediction formula is a demo and is not automatically retrained.</p>
+        <form id="f" class="card" style="max-width:640px">
+          <label for="s">Saved prediction</label>
+          <select id="s" name="s" required></select>
+          <label for="a">Was the prediction accurate?</label>
+          <select id="a" name="a">
+            <option>Yes</option>
+            <option>Partly</option>
+            <option>No</option>
+          </select>
+          <label for="u">How useful was it? (1 to 5)</label>
+          <input id="u" name="u" type="number" min="1" max="5" value="4">
+          <label for="c">Comments</label>
+          <textarea id="c" name="c" rows="4"></textarea>
+          <div class="err" id="er"></div>
+          <p style="margin-top:1rem"><button class="btn">Send feedback</button></p>
+        </form>
+        <div class="card">
+          <h3>Feedback history</h3>
+          <div id="history"></div>
+        </div>
+        <div id="adminBox">
+          <h2>Feedback summary</h2>
+          <div class="stats" id="summary"></div>
+          <div class="card">
+            <h3>Comments</h3>
+            <div id="comments"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js?v=20261218r2"></script>
+    <script src="../js/charts.js"></script>
+    <script src="../js/pages.js?v=20261218r2"></script>
+    <script src="../js/nav.js?v=20261218r2"></script>
+  </body>
+</html>
