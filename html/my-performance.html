@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My performance · MIU Performance Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css?v=20261218r2">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="../js/theme.js"></script>
+  </head>
+  <body>
+    <header class="top" id="top"></header>
+    <div class="app">
+      <aside class="side" id="side"></aside>
+      <main class="main">
+        <h1>My performance</h1>
+        <div class="card hidden" id="coursePicker">
+          <label for="myCourse">Course</label>
+          <select id="myCourse"></select>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="two">
+          <div class="card" id="course"></div>
+          <div class="card">
+            <h3>Suggested actions</h3>
+            <div id="actions"></div>
+            <p style="margin-top:1rem"></p>
+            <a class="btn sm" id="myFeedback" href="feedback.html">Send feedback</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>My grades so far</h3>
+          <div id="grades"></div>
+        </div>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js?v=20261218r2"></script>
+    <script src="../js/charts.js"></script>
+    <script src="../js/pages.js?v=20261218r2"></script>
+    <script src="../js/nav.js?v=20261218r2"></script>
+  </body>
+</html>
